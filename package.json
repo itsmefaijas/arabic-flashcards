@@ -1,0 +1,1 @@
+{ "name": "arabic-flashcards", "version": "1.0.0", "private": true, "description": "Gulf Arabic phrase flashcards with spaced repetition, English and Malayalam", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

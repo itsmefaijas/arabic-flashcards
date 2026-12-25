@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulf Arabic Flashcards — everyday phrases with spaced repetition</title>
+<meta name="description" content="Learn 70 everyday Gulf Arabic phrases for work and daily life in Oman and the UAE: greetings, shopping, the car workshop, time, directions and numbers. Spaced repetition, audio, English and Malayalam meanings.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Gulf Arabic Flashcards</h1><p>Everyday phrases for Oman and the UAE · English and മലയാളം</p></header>
+<main>
+<section class="card">
+  <div class="row"><span id="sum" class="note"></span></div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div id="card" class="flash" role="button" tabindex="0" aria-live="polite"></div>
+  <div class="row"><button id="show" class="primary" type="button">Show answer</button><button id="say" type="button">🔊 Listen</button><label class="field"><span><input id="reverse" type="checkbox"> Show the meaning first</span></label><label class="field"><span><input id="mlOn" type="checkbox" checked> Malayalam meaning</span></label></div>
+  <div class="grades" id="grades" hidden></div>
+  <p class="note">Keys: Space to show, 1–4 to grade, L to listen.</p>
+</section>
+<section class="card"><h2>Topics</h2><div class="topics" id="topics"></div>
+  <div class="row"><label class="field">New cards per session<select id="newN"><option>5</option><option selected>10</option><option>20</option></select></label><button id="reset" type="button">Reset progress</button></div>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/arabic-flashcards">Source on GitHub</a> · MIT</footer>
+<script src="deck.js"></script><script src="srs.js"></script><script src="app.js"></script>
+</body></html>
