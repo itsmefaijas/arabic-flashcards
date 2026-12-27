@@ -28,5 +28,44 @@
   /** preview of the next interval for each grade (for button labels) */
   function preview(s, now) { return GRADES.map(function (g, i) { return label(review(s, i, now).ivl); }); }
   function summary(cards, states, now) { var seen = 0, learned = 0, due = 0; cards.forEach(function (c) { var s = states[c.id]; if (s && s.seen) { seen++; if (s.ivl >= 21) learned++; if (s.due <= (now || Date.now())) due++; } }); return { total: cards.length, seen: seen, learned: learned, due: due }; }
-  return { GRADES: GRADES, fresh: fresh, review: review, queue: queue, preview: preview, label: label, summary: summary };
+  /** Reviews due on each of the next `days` days (index 0 = today, including overdue). */
+  function forecast(cards, states, now, days) {
+    now = now || Date.now(); var out = new Array(days || 7).fill(0), start = new Date(now); start.setHours(0, 0, 0, 0);
+    cards.forEach(function (c) { var s = states[c.id]; if (!s || !s.seen) return; var d = Math.floor((s.due - start.getTime()) / DAY); if (d < 0) d = 0; if (d < out.length) out[d]++; });
+    return out;
+  }
+  /** Four choices for a quiz: the right meaning and three others, in random order. */
+  function quizOptions(cards, card, n, rand, field) {
+    var r = rand || Math.random, f = field || 'en', pool = cards.filter(function (c) { return c.id !== card.id && c[f] !== card[f]; }), same = pool.filter(function (c) { return c.topic === card.topic; }), out = [card];
+    var pickFrom = function (list) { while (out.length < (n || 4) && list.length) { var c = list.splice(Math.floor(r() * list.length), 1)[0]; if (!out.some(function (o) { return o[f] === c[f]; })) out.push(c); } };
+    pickFrom(same.slice()); pickFrom(pool.slice());
+    for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out;
+  }
+  /** Latin spelling without marks, so "salaam" matches "as-salaamu" style answers loosely. */
+  function plain(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ʿʾ'`’‘?،,.!-]/g, '').replace(/\s*\/\s*.*$/, '').replace(/\s+/g, '').replace(/(.)\1+/g, '$1');
+  }
+  function lev(a, b) { var m = a.length, n = b.length, d = []; for (var i = 0; i <= m; i++) { d[i] = [i]; } for (var j = 1; j <= n; j++) d[0][j] = j; for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
+  /** Check a typed romanisation: ok when it matches without marks, close when one or two letters are off. */
+  function checkTyped(typed, card) {
+    var a = plain(typed), b = plain(card.tr), alt = String(card.tr).split('/').map(plain);
+    if (!a) return { ok: false, close: false };
+    if (alt.indexOf(a) >= 0 || a === b) return { ok: true, close: false };
+    var d = Math.min.apply(null, alt.map(function (x) { return lev(a, x); }));
+    return { ok: false, close: d <= Math.max(1, Math.floor(b.length / 6)) };
+  }
+  /** Cards matching words in Arabic, romanisation, English or Malayalam. */
+  function search(cards, q) {
+    var words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    return cards.filter(function (c) { var hay = (c.ar + ' ' + plain(c.tr) + ' ' + c.tr + ' ' + c.en + ' ' + c.ml + ' ' + c.topic).toLowerCase(); return words.every(function (w) { return hay.indexOf(w) >= 0 || hay.indexOf(plain(w)) >= 0; }); });
+  }
+  /** Days in a row with at least one review. log: { 'YYYY-MM-DD': count } */
+  function streak(log, now) {
+    var d = new Date(now || Date.now()), k = function (x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }, n = 0;
+    if (!(log || {})[k(d)]) d.setDate(d.getDate() - 1);
+    while ((log || {})[k(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  return { forecast: forecast, quizOptions: quizOptions, plain: plain, checkTyped: checkTyped, search: search, streak: streak, GRADES: GRADES, fresh: fresh, review: review, queue: queue, preview: preview, label: label, summary: summary };
 });

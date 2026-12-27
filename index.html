@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gulf Arabic Flashcards — everyday phrases with spaced repetition</title>
-<meta name="description" content="Learn 70 everyday Gulf Arabic phrases for work and daily life in Oman and the UAE: greetings, shopping, the car workshop, time, directions and numbers. Spaced repetition, audio, English and Malayalam meanings.">
+<meta name="description" content="Learn 100 everyday Gulf Arabic phrases for work and daily life in Oman and the UAE: greetings, shopping, the car workshop, time, directions and numbers. Spaced repetition, audio, English and Malayalam meanings.">
 <link rel="stylesheet" href="styles.css">  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0A1A2F">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://itsmefaijas.github.io/arabic-flashcards/">
   <meta property="og:title" content="Gulf Arabic Flashcards — everyday phrases with spaced repetition">
-  <meta property="og:description" content="Learn 70 everyday Gulf Arabic phrases for work and daily life in Oman and the UAE: greetings, shopping, the car workshop, time, directions and numbers. Spaced repetition, audio, English and Malayalam meanings.">
+  <meta property="og:description" content="Learn 100 everyday Gulf Arabic phrases for work and daily life in Oman and the UAE: greetings, shopping, the car workshop, time, directions and numbers. Spaced repetition, audio, English and Malayalam meanings.">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://itsmefaijas.github.io/arabic-flashcards/">
 </head>
@@ -16,15 +16,31 @@
 <header class="top"><h1>Gulf Arabic Flashcards</h1><p>Everyday phrases for Oman and the UAE · English and മലയാളം</p></header>
 <main>
 <section class="card">
-  <div class="row"><span id="sum" class="note"></span></div>
+  <div class="modes" role="tablist"><button type="button" data-mode="cards" aria-selected="true">Flashcards</button><button type="button" data-mode="quiz" aria-selected="false">Quiz</button><button type="button" data-mode="type" aria-selected="false">Type it</button></div>
+  <div class="row"><span id="sum" class="note"></span><span class="streak" id="streak"></span></div>
   <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <div id="card" class="flash" role="button" tabindex="0" aria-live="polite"></div>
   <div class="row"><button id="show" class="primary" type="button">Show answer</button><button id="say" type="button">🔊 Listen</button><label class="field"><span><input id="reverse" type="checkbox"> Show the meaning first</span></label><label class="field"><span><input id="mlOn" type="checkbox" checked> Malayalam meaning</span></label></div>
   <div class="grades" id="grades" hidden></div>
+  <div class="opts" id="opts" hidden></div>
+  <div id="typeBox" hidden><label class="field">Type it in English letters<input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. shukran"></label><button id="check" type="button" class="primary">Check</button></div>
+  <p class="fb" id="fb" aria-live="polite"></p>
+  <button id="nextBtn" type="button" hidden>Next card</button>
   <p class="note">Keys: Space to show, 1–4 to grade, L to listen.</p>
 </section>
+<section class="card"><h2>Coming up</h2><div class="fc" id="fc" aria-label="Reviews due in the next 7 days"></div><p class="note" id="fcNote"></p></section>
 <section class="card"><h2>Topics</h2><div class="topics" id="topics"></div>
-  <div class="row"><label class="field">New cards per session<select id="newN"><option>5</option><option selected>10</option><option>20</option></select></label><button id="reset" type="button">Reset progress</button></div>
+  <div class="row"><label class="field"><span><input id="starOnly" type="checkbox"> Starred cards only</span></label><label class="field">New cards per session<select id="newN"><option>5</option><option selected>10</option><option>20</option></select></label><button id="reset" type="button">Reset progress</button></div>
+  <div class="row"><button id="backup" type="button">Download my progress</button><label class="btnlink">Restore progress<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+</section>
+<section class="card"><h2>Phrasebook</h2>
+  <label class="field">Search in Arabic, English or Malayalam<input id="find" type="search" placeholder="tyre, شكرا, വെള്ളം"></label>
+  <ul class="book" id="book"></ul>
+</section>
+<section class="card"><h2>Add my own card</h2>
+  <div class="row"><label class="field">Arabic<input id="nAr" dir="rtl" lang="ar"></label><label class="field">In English letters<input id="nTr"></label></div>
+  <div class="row"><label class="field">Meaning in English<input id="nEn"></label><label class="field">Meaning in Malayalam<input id="nMl" lang="ml"></label></div>
+  <button id="nAdd" type="button">Add card</button> <span class="note" id="nMsg"></span>
 </section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/arabic-flashcards">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

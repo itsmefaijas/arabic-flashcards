@@ -99,3 +99,13 @@ footer a{color:var(--blue);font-weight:600}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.8rem}.grades button{display:flex;flex-direction:column;align-items:center;padding:.5rem}.grades small{opacity:.75}
 .topics{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
 .progress{height:.5rem;background:rgba(127,127,127,.2);border-radius:.3rem;overflow:hidden}.progress i{display:block;height:100%;background:#2ecc71}
+
+/* v3 features */
+.modes{display:flex;gap:.3rem;margin-bottom:.6rem}.modes button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:var(--r-sm);padding:.55rem;cursor:pointer;font:inherit;font-weight:600}.modes button[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent}
+.streak{font-weight:600;margin-inline-start:auto}
+.flash{position:relative}.star{position:absolute;top:.4rem;inset-inline-end:.5rem;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted)}.star.on{color:#d97706}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}.opts button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:var(--r-sm);padding:.8rem;cursor:pointer;font:inherit;font-size:1.05rem}
+.fb{font-weight:700;min-height:1.2rem}.fb.good{color:var(--ok)}.fb.mid{color:#d97706}.fb.bad{color:var(--err)}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:8rem}.fcd{display:flex;flex-direction:column;align-items:center;gap:.2rem;height:100%}.fcd b{font-size:.85rem}.fw{flex:1;width:100%;display:flex;align-items:flex-end}.fw i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--grad);min-height:2px}.fcd small{font-size:.72rem;color:var(--muted)}
+.book{list-style:none;padding:0;margin:.5rem 0 0;max-height:28rem;overflow:auto}.book li{display:flex;gap:.4rem;align-items:center;border-bottom:1px solid var(--line);padding:.5rem 0}.book li div{flex:1}.book .ar{font-size:1.2rem;margin-inline-end:.3rem}.book small{display:block;color:var(--muted)}.book .star{position:static}.book button{background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:.2rem .5rem;color:var(--text)}
+.btnlink{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm);padding:.6rem 1rem;cursor:pointer;font-weight:600}
